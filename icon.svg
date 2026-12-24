@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512">
+  <title>Artboard 1</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <rect id="icon_bg" data-name="icon bg" x="0" y="0" width="512" height="512" fill="#00e699"/>
+    <path id="wallet_body" data-name="wallet body" d="M158 158 L353 158 C370.121 158 384 171.879 384 189 L384 338 C384 355.121 370.121 369 353 369 L158 369 C140.879 369 127 355.121 127 338 L127 189 C127 171.879 140.879 158 158 158 Z" fill="none" stroke="#04130d" stroke-width="33" stroke-miterlimit="10"/>
+    <line id="wallet_flap" data-name="wallet flap" x1="127" y1="228" x2="384" y2="228" fill="none" stroke="#04130d" stroke-width="25" stroke-miterlimit="10"/>
+    <path id="wallet_clasp" data-name="wallet clasp" d="M313.5 250 L362.5 250 C383.763 250 401 267.237 401 288.5 L401 288.5 C401 309.763 383.763 327 362.5 327 L313.5 327 C292.237 327 275 309.763 275 288.5 L275 288.5 C275 267.237 292.237 250 313.5 250 Z" fill="#04130d"/>
+    <circle id="wallet_clasp_dot" data-name="wallet clasp dot" cx="326" cy="287.5" r="14" fill="#00e699"/>
+  </g>
+</svg>

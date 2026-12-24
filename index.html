@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es-MX">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Puntelo</title>
+<link rel="icon" href="icon.svg">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100svh;background:#090a0f;color:#fff;font:17px/1.4 system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px;text-align:center}
+img{width:96px;border-radius:24px}h1{font-size:34px}p{color:#c9ced8;max-width:320px}
+a,button{display:block;width:100%;max-width:320px;padding:18px;border-radius:99px;font:700 18px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+a{background:#00e699;color:#04130d}button{background:none;color:#fff;border:2px solid #2a2d3a}
+#help{border:2px solid #00e699;border-radius:20px;padding:18px;max-width:320px}#help b{color:#00e699}[hidden]{display:none!important}
+</style>
+<img src="icon.svg" alt="">
+<h1>Puntelo</h1>
+<p>Anota tus gastos con un mensaje.</p>
+<a id="open" href="https://puntelo.com/">Abrir Puntelo</a>
+<div id="help" hidden><p>¿No se abrió tu navegador?<br>Toca <b>⋯</b> arriba a la derecha y elige <b>abrir en el navegador externo</b>.</p></div>
+<button id="copy" hidden>Copiar puntelo.com</button>
+<p><small>Próximamente en App Store y Google Play.</small></p>
+<script>
+// Instagram and Facebook open links in their own browser: try to hand off to the system one, and always show the manual way.
+const ua = navigator.userAgent
+if (/Instagram|FBAN|FBAV/.test(ua)) {
+  const open = document.getElementById('open'), help = document.getElementById('help'), copy = document.getElementById('copy')
+  // x-safari-https is undocumented by Apple and may be blocked, hence the fallback below.
+  open.href = /Android/.test(ua)
+    ? 'intent://puntelo.com/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fpuntelo.com%2F;end'
+    : 'x-safari-https://puntelo.com/'
+  open.textContent = /Android/.test(ua) ? 'Abrir en Chrome' : 'Abrir en Safari'
+  copy.hidden = false
+  open.addEventListener('click', () => setTimeout(() => { help.hidden = false }, 1200))
+  copy.addEventListener('click', () => navigator.clipboard.writeText('https://puntelo.com/').then(
+    () => { copy.textContent = 'Copiado' }, () => { copy.textContent = 'Escribe puntelo.com en tu navegador' }))
+}
+</script>
+</html>
